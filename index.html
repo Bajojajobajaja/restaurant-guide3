@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ресторанный Гид</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header glassy">
+    <div class="container">
+      <h1 class="logo">🍽️ Ресторанный Гид</h1>
+      <nav class="main-nav">
+        <a href="#home">Главная</a>
+        <a href="#restaurants">Рестораны</a>
+      </nav>
+      <div class="header-actions">
+        <input id="searchInput" placeholder="Поиск..." />
+        <button id="authBtn" class="btn-secondary">👤 Войти</button>
+        <button id="openCartBtn" class="btn-primary">🛒 Корзина (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero gradient-bg">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h2>Найди вкус своего города</h2>
+          <p>Рестораны, акции и кулинарные истории — всё для гурманов.</p>
+          <button class="btn-accent" onclick="document.querySelector('#restaurants').scrollIntoView({behavior:'smooth'})">Посмотреть рестораны</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="restaurants" class="container section">
+      <h3>🍷 Рестораны</h3>
+      <select id="cuisineFilter">
+        <option value="all">Все кухни</option>
+        <option value="europe">Европейская кухня</option>
+        <option value="asian">Азиатская кухня</option>
+        <option value="cafe">Кафе и кофейни</option>
+      </select>
+      <div id="restaurantsList" class="cards"></div>
+    </section>
+  </main>
+
+  <!-- Авторизация -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-content glassy">
+      <span class="close-btn" id="closeAuth">×</span>
+      <h3 id="authTitle">Вход</h3>
+      <form id="authForm">
+        <div id="registerFields" class="hidden">
+          <input type="text" id="regName" placeholder="Имя" />
+          <input type="tel" id="regPhone" placeholder="Телефон" />
+          <input type="email" id="regEmail" placeholder="Email" />
+          <textarea id="regAddress" placeholder="Адрес"></textarea>
+        </div>
+        <div id="loginFields">
+          <input type="tel" id="authPhone" placeholder="Телефон" required />
+          <input type="password" id="authPassword" placeholder="Пароль" required />
+        </div>
+        <button type="submit" class="btn-accent" id="authSubmit">Войти</button>
+      </form>
+      <div class="auth-switch">
+        <p id="authSwitchText">Нет аккаунта? <a href="#" id="authSwitchLink">Зарегистрироваться</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Меню -->
+  <div id="menuModal" class="modal hidden">
+    <div class="modal-content glassy">
+      <span class="close-btn" id="closeMenu">×</span>
+      <h3 id="menuTitle"></h3>
+      <div id="menuItems" class="menu-grid"></div>
+    </div>
+  </div>
+
+  <!-- Корзина -->
+  <div id="cartModal" class="modal hidden">
+    <div class="modal-content glassy">
+      <span class="close-btn" id="closeCart">×</span>
+      <h3>🛒 Ваша корзина</h3>
+      <div id="cartItems"></div>
+      <div class="cart-total">
+        <p>Итого: <strong><span id="cartTotal">0</span> ₽</strong></p>
+        <button id="checkoutBtn" class="btn-accent">Оформить заказ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Оформление заказа -->
+  <div id="checkoutModal" class="modal hidden">
+    <div class="modal-content glassy">
+      <span class="close-btn" id="closeCheckout">×</span>
+      <h3>📦 Оформление заказа</h3>
+      <div class="order-summary">
+        <h4>Ваш заказ</h4>
+        <div id="orderSummary"></div>
+        <div class="order-total">
+          <strong>Итого: <span id="orderTotal">0</span> ₽</strong>
+        </div>
+      </div>
+      <label><input type="radio" name="payment" value="card" checked /> Карта</label>
+      <label><input type="radio" name="payment" value="cash" /> Наличными</label>
+      <textarea id="checkoutComment" placeholder="Комментарий..."></textarea>
+      <button id="confirmOrderBtn" class="btn-accent">Подтвердить заказ</button>
+    </div>
+  </div>
+
+  <footer class="footer gradient-bg">
+    <p>© 2025 Ресторанный Гид | Все права защищены</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
